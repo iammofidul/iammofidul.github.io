@@ -226,6 +226,13 @@
   .card h3 { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; margin-bottom: 9px; }
   .card p { font-size: 15px; color: var(--muted-text); }
   .card .metric { margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); font-weight: 500; }
+  .proof-link { margin-top: 8px; padding: 0; background: none; border: 0; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); transition: color .2s; }
+  .proof-link:hover, .proof-link:focus-visible { color: var(--accent); }
+  .proof-dialog { border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 0; background: var(--bg-soft); max-width: min(1100px, calc(100vw - 32px)); width: 100%; overflow: hidden; }
+  .proof-dialog::backdrop { background: rgba(2,6,23,0.8); backdrop-filter: blur(4px); }
+  .proof-dialog img { display: block; width: 100%; height: auto; }
+  .proof-dialog .cap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted-text); }
+  .proof-dialog .cap button { background: none; border: 1px solid var(--border-strong); color: var(--fg); border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; }
 
   /* ---------- EXPERIENCE ---------- */
   .timeline { margin-top: 46px; position: relative; }
@@ -415,7 +422,7 @@
     <div class="stat reveal"><div class="num"><span>8</span>+</div><div class="lbl">Years building mobile</div></div>
     <div class="stat reveal"><div class="num"><span>44M</span>+</div><div class="lbl">STAGE OTT downloads</div></div>
     <div class="stat reveal"><div class="num"><span>1M</span>+</div><div class="lbl">Flingo dating downloads</div></div>
-    <div class="stat reveal"><div class="num"><span>131K</span></div><div class="lbl">SEO clicks driven in 28 days</div></div>
+    <div class="stat reveal"><div class="num"><span>223K</span></div><div class="lbl">SEO clicks driven in 28 days</div></div>
   </div>
 </div>
 
@@ -451,8 +458,9 @@
       <div class="card reveal">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></div>
         <h3>SEO that converts</h3>
-        <p>Single-handedly built &amp; ranked the SEO landing for my Flingo dating app — <strong style="color:#fff">131K clicks</strong> from <strong style="color:#fff">917K impressions</strong> in 28 days at a <strong style="color:#fff">14.3% CTR</strong>.</p>
-        <div class="metric">→ 131K clicks · 917K impressions · 14.3% CTR</div>
+        <p>Single-handedly built &amp; ranked the SEO landing for my Flingo dating app — <strong style="color:#fff">223K clicks</strong> from <strong style="color:#fff">1.52M impressions</strong> in 28 days at a <strong style="color:#fff">14.6% CTR</strong>.</p>
+        <div class="metric">→ 223K clicks · 1.52M impressions · 14.6% CTR</div>
+        <button type="button" class="proof-link" data-proof="assets/flingo-gsc.webp">view Search Console proof ↗</button>
       </div>
     </div>
   </div>
@@ -550,7 +558,7 @@
         </div>
         <span class="badge">1M+ downloads</span>
         <h3>Flingo</h3>
-        <p>A dating app to find people nearby — single-handedly designed, built, published and maintained. Backed by an SEO landing driving 131K clicks from 917K impressions (14.3% CTR) in 28 days.</p>
+        <p>A dating app to find people nearby — single-handedly designed, built, published and maintained. Backed by an SEO landing driving 223K clicks from 1.52M impressions (14.6% CTR) in 28 days.</p>
         <div class="stack">Flutter · Dart · Firebase</div>
       </a>
 
@@ -712,7 +720,20 @@
   </div>
 </footer>
 
+<dialog class="proof-dialog" id="proof">
+  <img alt="Google Search Console: 223K clicks, 1.52M impressions, 14.6% CTR over 28 days for flingodating.in" loading="lazy" />
+  <div class="cap"><span>Google Search Console · flingodating.in · last 28 days</span><button type="button" data-close>close</button></div>
+</dialog>
+
 <script>
+  // Proof lightbox
+  const proof = document.getElementById('proof');
+  document.querySelectorAll('[data-proof]').forEach(b => b.addEventListener('click', () => {
+    proof.querySelector('img').src = b.dataset.proof;
+    proof.showModal();
+  }));
+  proof.addEventListener('click', e => { if (e.target === proof || e.target.hasAttribute('data-close')) proof.close(); });
+
   // Year
   document.getElementById('yr').textContent = new Date().getFullYear();
 
